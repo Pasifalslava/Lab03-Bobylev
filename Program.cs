@@ -142,3 +142,24 @@ int number = int.Parse(Console.ReadLine());
 bool isEven = (number % 2 == 0);
 
 Console.WriteLine($"Число {number} чётное: {isEven}");
+
+Console.WriteLine();
+Console.WriteLine("Задание 2: Инкремент в выражении");
+
+// Пример 1: присваивание другой переменной
+int apples = 5;
+int basketA = apples++; // сначала в basketA попадёт старое значение 5, затем apples станет 6
+int basketB = ++apples; // сначала apples увеличится до 7, затем 7 попадёт в basketB
+Console.WriteLine($"Пример 1 (присваивание): basketA = {basketA}, basketB = {basketB}, итого apples = {apples}");
+
+// Пример 2: участие в арифметическом выражении
+int points = 10;
+int scorePost = points++ * 2; // умножается старое значение 10 на 2 (= 20), потом points становится 11
+int scorePre = ++points * 2;  // points сначала растёт до 12, затем умножается на 2 (= 24)
+Console.WriteLine($"Пример 2 (умножение): scorePost = {scorePost}, scorePre = {scorePre}, итого points = {points}");
+
+// Пример 3: передача в сравнение
+int level = 3;
+bool checkPost = (level++ == 4); // сравнивается старое значение 3 == 4 (False), затем level становится 4
+bool checkPre = (++level == 5);  // level сразу становится 5, затем 5 == 5 (True)
+Console.WriteLine($"Пример 3 (сравнение): checkPost = {checkPost}, checkPre = {checkPre}, итого level = {level}");
