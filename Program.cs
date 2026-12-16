@@ -163,3 +163,22 @@ int level = 3;
 bool checkPost = (level++ == 4); // сравнивается старое значение 3 == 4 (False), затем level становится 4
 bool checkPre = (++level == 5);  // level сразу становится 5, затем 5 == 5 (True)
 Console.WriteLine($"Пример 3 (сравнение): checkPost = {checkPost}, checkPre = {checkPre}, итого level = {level}");
+
+Console.WriteLine();
+Console.WriteLine("Задание 3: Калькулятор скидки");
+
+Console.Write("Введите сумму покупки: ");
+double purchaseAmount = double.Parse(Console.ReadLine());
+
+Console.Write("Есть карта постоянного клиента? (1 - да, 0 - нет): ");
+bool hasLoyaltyCard = (int.Parse(Console.ReadLine()) == 1);
+
+Console.Write("Введите количество товаров в чеке: ");
+int itemsCount = int.Parse(Console.ReadLine());
+
+bool isBigOrder = (purchaseAmount >= 3000) && (itemsCount >= 3);
+bool eligibleForDiscount = isBigOrder || hasLoyaltyCard;
+
+Console.WriteLine($"Сумма >= 3000 и товаров >= 3: {isBigOrder}");
+Console.WriteLine($"Есть карта клиента: {hasLoyaltyCard}");
+Console.WriteLine($"Скидка положена: {eligibleForDiscount}");
